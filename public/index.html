@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Correspondence — AI Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1 class="wordmark">Correspondence</h1>
+        <p class="tagline">a running record of exchanges</p>
+      </div>
+      <button id="newConvoBtn" class="new-btn">
+        <span class="plus">+</span> New conversation
+      </button>
+      <nav id="convoList" class="convo-list" aria-label="Past conversations"></nav>
+    </aside>
+
+    <main class="chat-panel">
+      <header class="chat-header">
+        <h2 id="chatTitle">No conversation selected</h2>
+        <span id="chatMeta" class="chat-meta"></span>
+      </header>
+
+      <div id="messages" class="messages">
+        <div class="empty-state" id="emptyState">
+          <p class="empty-mark">§</p>
+          <p>Start a new conversation, or select one from the list, to begin.</p>
+        </div>
+      </div>
+
+      <form id="composerForm" class="composer">
+        <textarea
+          id="composerInput"
+          placeholder="Write your message…"
+          rows="1"
+          disabled
+        ></textarea>
+        <button type="submit" id="sendBtn" disabled>Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
