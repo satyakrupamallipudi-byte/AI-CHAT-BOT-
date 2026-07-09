@@ -6,6 +6,7 @@ const chatMetaEl = document.getElementById("chatMeta");
 const composerForm = document.getElementById("composerForm");
 const composerInput = document.getElementById("composerInput");
 const sendBtn = document.getElementById("sendBtn");
+const historyBtn = document.getElementById("historyBtn");
 const newConvoBtn = document.getElementById("newConvoBtn");
 
 let currentConvoId = null;
@@ -135,6 +136,11 @@ function scrollToBottom() {
 }
 
 // ---------- Actions ----------
+
+historyBtn.addEventListener("click", () => {
+  document.body.classList.toggle("history-open");
+  convoListEl.scrollIntoView({ behavior: "smooth", block: "start" });
+});
 
 newConvoBtn.addEventListener("click", async () => {
   const res = await fetch("/api/conversations", { method: "POST" });

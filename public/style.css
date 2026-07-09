@@ -80,6 +80,32 @@ body {
   letter-spacing: 0.2px;
 }
 
+.history-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  margin-bottom: 8px;
+}
+
+.history-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.history-btn:active {
+  transform: scale(0.98);
+}
+
 .new-btn {
   display: flex;
   align-items: center;
@@ -379,9 +405,18 @@ body {
     grid-template-rows: auto 1fr;
   }
   .sidebar {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-    max-height: 40vh;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(84vw, 300px);
+    border-right: 1px solid var(--border);
+    border-bottom: none;
+    max-height: 100vh;
+    transform: translateX(-100%);
+    z-index: 30;
+    transition: transform 0.2s ease;
+  }
+  body.history-open .sidebar {
+    transform: translateX(0);
   }
   .chat-header,
   .messages,
